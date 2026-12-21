@@ -71,11 +71,7 @@ const App = () => (
             <Route path="/portrait" element={<Portrait />} />
             <Route path="/login" element={<Navigate to="/welcome" replace />} />
             <Route path="/chats" element={<Navigate to="/whispers" replace />} />
-            <Route path="/circles" element={
-              <HeaderProvider showBack pageTitle="Ma famille">
-                <Circle />
-              </HeaderProvider>
-            } />
+            <Route path="/circles" element={<Circle />} />
 
             {/* Routes fonctionnelles */}
             <Route path="/auth/callback" element={<AuthCallback />} />
@@ -89,19 +85,11 @@ const App = () => (
                 <Record />
               </HeaderProvider>
             } />
-            <Route path="/profile" element={
-              <HeaderProvider showBack pageTitle="Mon espace">
-                <Profile />
-              </HeaderProvider>
-            } />
+            <Route path="/profile" element={<Profile />} />
             <Route path="/about" element={<About />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
-            <Route path="/places" element={
-              <HeaderProvider showBack pageTitle="Places">
-                <Places />
-              </HeaderProvider>
-            } />
+            <Route path="/places" element={<Places />} />
             <Route path="/create-circle" element={<CreateCircle />} />
             <Route path="/join/:code" element={<JoinCircle />} />
             <Route path="/search" element={<Search />} />
