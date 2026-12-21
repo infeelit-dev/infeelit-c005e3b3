@@ -7,6 +7,7 @@ import { getLabel } from "@/lib/uiLabels";
 import { supabase } from "@/integrations/supabase/client";
 import { MapPin, X } from "lucide-react";
 import Header from "@/components/Header";
+import CurvedBottomNav from "@/components/CurvedBottomNav";
 
 interface MemoryPin {
   id: string;
@@ -280,7 +281,7 @@ const Places = () => {
 
   return (
     <div className="relative w-full h-screen overflow-hidden" dir={rtl ? "rtl" : "ltr"}>
-      <Header activeTimeline="memories" onTimelineChange={() => {}} />
+      <Header activeTimeline="memories" onTimelineChange={() => {}} showTimelines={false} pageTitle="Places" />
       <style>{`
         @keyframes sheetUp {
           from { transform: translateY(100%); }
@@ -375,6 +376,8 @@ const Places = () => {
               gap: "8px",
               marginBottom: "12px",
               width: "100%",
+              position: "relative",
+              zIndex: 20,
             }}
           >
             <input
@@ -720,18 +723,19 @@ const Places = () => {
         </>
       )}
 
-      {/* Bouton épingler */}
+      {/* Bouton épingler (above CurvedBottomNav FAB) */}
       {!selectedPin && (
         <div
           style={{
             position: "absolute",
-            bottom: "100px",
+            bottom: "calc(env(safe-area-inset-bottom, 0px) + 168px)",
             left: "50%",
             transform: "translateX(-50%)",
             zIndex: 10,
             width: "100%",
             maxWidth: "400px",
             padding: "0 16px",
+            pointerEvents: "none",
           }}
         >
           <div
@@ -741,6 +745,7 @@ const Places = () => {
               marginBottom: "12px",
               justifyContent: "center",
               flexWrap: "wrap",
+              pointerEvents: "auto",
             }}
           >
             <p
@@ -797,11 +802,35 @@ const Places = () => {
               justifyContent: "center",
               gap: "8px",
               whiteSpace: "nowrap",
+              pointerEvents: "auto",
             }}
           >
             <MapPin size={18} />
             {lang === "fr" ? "Épingler un souvenir ici" : lang === "ar" ? "ثبّت ذكرى هنا" : "Pin a memory here"}
           </button>
+          {isDemo && !loading && (
+            <div
+              style={{
+                marginTop: "10px",
+                textAlign: "center",
+                padding: "6px 12px",
+                borderRadius: "999px",
+                backgroundColor: "rgba(232,116,42,0.15)",
+                backdropFilter: "blur(8px)",
+                fontSize: "10px",
+                color: "#E8742A",
+                fontWeight: 600,
+                whiteSpace: "nowrap",
+              }}
+            >
+              ✦{" "}
+              {lang === "fr"
+                ? "Aperçu — épingle tes souvenirs"
+                : lang === "ar"
+                  ? "معاينة — ثبّت ذكرياتك"
+                  : "Preview — pin your memories"}
+            </div>
+          )}
         </div>
       )}
 
@@ -832,33 +861,7 @@ const Places = () => {
         </div>
       )}
 
-      {/* Badge démo */}
-      {isDemo && !loading && !selectedPin && (
-        <div
-          style={{
-            position: "absolute",
-            bottom: "20px",
-            left: "50%",
-            transform: "translateX(-50%)",
-            padding: "6px 12px",
-            borderRadius: "999px",
-            backgroundColor: "rgba(232,116,42,0.15)",
-            backdropFilter: "blur(8px)",
-            fontSize: "10px",
-            color: "#E8742A",
-            fontWeight: 600,
-            zIndex: 10,
-            whiteSpace: "nowrap",
-          }}
-        >
-          ✦{" "}
-          {lang === "fr"
-            ? "Aperçu — épingle tes souvenirs"
-            : lang === "ar"
-              ? "معاينة — ثبّت ذكرياتك"
-              : "Preview — pin your memories"}
-        </div>
-      )}
+      <CurvedBottomNav onPlusClick={() => navigate("/record")} />
     </div>
   );
 };

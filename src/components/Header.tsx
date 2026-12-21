@@ -14,30 +14,34 @@ interface HeaderProps {
   showBack?: boolean;
   pageTitle?: string;
   variant?: "dark" | "light";
+  showTimelines?: boolean;
 }
 
-export const HeaderOverrideContext = createContext<{ showBack?: boolean; pageTitle?: string }>({});
+export const HeaderOverrideContext = createContext<{ showBack?: boolean; pageTitle?: string; showTimelines?: boolean }>({});
 
 export function HeaderProvider({
   showBack,
   pageTitle,
+  showTimelines,
   children,
 }: {
   showBack?: boolean;
   pageTitle?: string;
+  showTimelines?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <HeaderOverrideContext.Provider value={{ showBack, pageTitle }}>
+    <HeaderOverrideContext.Provider value={{ showBack, pageTitle, showTimelines }}>
       {children}
     </HeaderOverrideContext.Provider>
   );
 }
 
-const Header = ({ activeTimeline, onTimelineChange, showBack, pageTitle, variant = "dark" }: HeaderProps) => {
+const Header = ({ activeTimeline, onTimelineChange, showBack, pageTitle, variant = "dark", showTimelines }: HeaderProps) => {
   const headerOverride = useContext(HeaderOverrideContext);
   const effectiveShowBack = showBack ?? headerOverride.showBack;
   const effectivePageTitle = pageTitle ?? headerOverride.pageTitle;
+  const effectiveShowTimelines = showTimelines ?? headerOverride.showTimelines ?? !(effectiveShowBack && effectivePageTitle);
   const navigate = useNavigate();
   const { lang, setLang } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -325,18 +329,7 @@ const Header = ({ activeTimeline, onTimelineChange, showBack, pageTitle, variant
             paddingRight: "16px",
           }}
         >
-          {effectiveShowBack && effectivePageTitle ? (
-            <p
-              style={{
-                margin: 0,
-                paddingBottom: "6px",
-                textAlign: "center",
-                color: iconColor,
-              }}
-            >
-              {effectivePageTitle}
-            </p>
-          ) : (
+          {effectiveShowTimelines ? (
           <nav
             style={{
               display: "grid",
@@ -385,7 +378,18 @@ const Header = ({ activeTimeline, onTimelineChange, showBack, pageTitle, variant
               );
             })}
           </nav>
-          )}
+          ) : effectivePageTitle ? (
+            <p
+              style={{
+                margin: 0,
+                paddingBottom: "6px",
+                textAlign: "center",
+                color: iconColor,
+              }}
+            >
+              {effectivePageTitle}
+            </p>
+          ) : null}
         </div>
       </header>
 
