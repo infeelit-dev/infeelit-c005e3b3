@@ -736,8 +736,6 @@ const Places = () => {
             maxWidth: "400px",
             padding: "0 16px",
             pointerEvents: "none",
-            maxHeight: "min(32vh, calc(100dvh - 280px))",
-            overflowY: "auto",
           }}
         >
           <div
