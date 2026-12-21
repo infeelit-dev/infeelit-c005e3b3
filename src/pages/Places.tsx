@@ -721,12 +721,12 @@ const Places = () => {
         </>
       )}
 
-      {/* Bouton épingler */}
+      {/* Bouton épingler (above CurvedBottomNav FAB) */}
       {!selectedPin && (
         <div
           style={{
             position: "absolute",
-            bottom: "100px",
+            bottom: "calc(env(safe-area-inset-bottom, 0px) + 168px)",
             left: "50%",
             transform: "translateX(-50%)",
             zIndex: 10,
@@ -803,6 +803,29 @@ const Places = () => {
             <MapPin size={18} />
             {lang === "fr" ? "Épingler un souvenir ici" : lang === "ar" ? "ثبّت ذكرى هنا" : "Pin a memory here"}
           </button>
+          {isDemo && !loading && (
+            <div
+              style={{
+                marginTop: "10px",
+                textAlign: "center",
+                padding: "6px 12px",
+                borderRadius: "999px",
+                backgroundColor: "rgba(232,116,42,0.15)",
+                backdropFilter: "blur(8px)",
+                fontSize: "10px",
+                color: "#E8742A",
+                fontWeight: 600,
+                whiteSpace: "nowrap",
+              }}
+            >
+              ✦{" "}
+              {lang === "fr"
+                ? "Aperçu — épingle tes souvenirs"
+                : lang === "ar"
+                  ? "معاينة — ثبّت ذكرياتك"
+                  : "Preview — pin your memories"}
+            </div>
+          )}
         </div>
       )}
 
@@ -833,33 +856,6 @@ const Places = () => {
         </div>
       )}
 
-      {/* Badge démo */}
-      {isDemo && !loading && !selectedPin && (
-        <div
-          style={{
-            position: "absolute",
-            bottom: "20px",
-            left: "50%",
-            transform: "translateX(-50%)",
-            padding: "6px 12px",
-            borderRadius: "999px",
-            backgroundColor: "rgba(232,116,42,0.15)",
-            backdropFilter: "blur(8px)",
-            fontSize: "10px",
-            color: "#E8742A",
-            fontWeight: 600,
-            zIndex: 10,
-            whiteSpace: "nowrap",
-          }}
-        >
-          ✦{" "}
-          {lang === "fr"
-            ? "Aperçu — épingle tes souvenirs"
-            : lang === "ar"
-              ? "معاينة — ثبّت ذكرياتك"
-              : "Preview — pin your memories"}
-        </div>
-      )}
       <CurvedBottomNav onPlusClick={() => navigate("/record")} />
     </div>
   );
