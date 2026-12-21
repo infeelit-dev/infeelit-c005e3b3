@@ -7,6 +7,7 @@ import { getLabel } from "@/lib/uiLabels";
 import { supabase } from "@/integrations/supabase/client";
 import { MapPin, X } from "lucide-react";
 import Header from "@/components/Header";
+import CurvedBottomNav from "@/components/CurvedBottomNav";
 
 interface MemoryPin {
   id: string;
@@ -280,7 +281,7 @@ const Places = () => {
 
   return (
     <div className="relative w-full h-screen overflow-hidden" dir={rtl ? "rtl" : "ltr"}>
-      <Header activeTimeline="memories" onTimelineChange={() => {}} />
+      <Header activeTimeline="memories" onTimelineChange={() => {}} showTimelines={false} pageTitle="Places" />
       <style>{`
         @keyframes sheetUp {
           from { transform: translateY(100%); }
@@ -859,6 +860,7 @@ const Places = () => {
               : "Preview — pin your memories"}
         </div>
       )}
+      <CurvedBottomNav onPlusClick={() => navigate("/record")} />
     </div>
   );
 };

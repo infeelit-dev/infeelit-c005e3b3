@@ -354,7 +354,7 @@ const Profile = () => {
         paddingBottom: "80px",
       }}
     >
-      <Header activeTimeline="memories" onTimelineChange={() => {}} variant="light" />
+      <Header activeTimeline="memories" onTimelineChange={() => {}} variant="light" showTimelines={false} pageTitle="Mon espace" />
       <div
         style={{
           background: "linear-gradient(160deg, #2D1810, #8B3A1A)",
