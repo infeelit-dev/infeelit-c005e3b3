@@ -376,6 +376,8 @@ const Places = () => {
               gap: "8px",
               marginBottom: "12px",
               width: "100%",
+              position: "relative",
+              zIndex: 20,
             }}
           >
             <input
@@ -733,6 +735,9 @@ const Places = () => {
             width: "100%",
             maxWidth: "400px",
             padding: "0 16px",
+            pointerEvents: "none",
+            maxHeight: "min(32vh, calc(100dvh - 280px))",
+            overflowY: "auto",
           }}
         >
           <div
@@ -742,6 +747,7 @@ const Places = () => {
               marginBottom: "12px",
               justifyContent: "center",
               flexWrap: "wrap",
+              pointerEvents: "auto",
             }}
           >
             <p
@@ -798,6 +804,7 @@ const Places = () => {
               justifyContent: "center",
               gap: "8px",
               whiteSpace: "nowrap",
+              pointerEvents: "auto",
             }}
           >
             <MapPin size={18} />
